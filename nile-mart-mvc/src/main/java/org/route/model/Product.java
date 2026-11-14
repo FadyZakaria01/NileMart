@@ -1,6 +1,7 @@
 package org.route.model;
 
 import jakarta.validation.constraints.NotBlank;
+import jakarta.validation.constraints.NotNull;
 import jakarta.validation.constraints.Positive;
 import jakarta.validation.constraints.PositiveOrZero;
 import lombok.AllArgsConstructor;
@@ -21,7 +22,9 @@ public class Product {
     private String name;
     @NotBlank
     private String category;
-    @Positive(message = "price must be greater than zero.")
+    private String brandSlug;
+    @NotNull(message = "Price is required")
+    @Positive(message = "Price must be greater than zero")
     private BigDecimal price;
     @PositiveOrZero
     private Integer inStock;

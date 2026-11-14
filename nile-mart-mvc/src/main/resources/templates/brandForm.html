@@ -1,0 +1,21 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <title>Nile Mart</title>
+</head>
+<body>
+
+<form th:action="@{/brands}" th:object="${brand}" method="post">
+    <label>Name</label><input type="text" th:field="*{name}">
+    <p th:if="${#fields.hasErrors('name')}" th:errors="*{name}"></p>
+    <label>Slug</label><input type="text" th:field="*{slug}">
+    <p th:if="${#fields.hasErrors('slug')}" th:errors="*{slug}"></p>
+    <label>Active</label><input type="checkbox" th:field="*{active}">
+    <button type="submit">Save Brand</button>
+</form>
+<a th:href="@{/brands}">Back to brands</a>
+
+
+</body>
+</html>

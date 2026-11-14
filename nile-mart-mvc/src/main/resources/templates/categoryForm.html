@@ -1,0 +1,27 @@
+<form th:action="@{/categories}"
+      th:object="${category}"
+      method="post">
+
+    <label>Name:</label>
+    <input type="text" th:field="*{name}"><span th:errors="*{name}"></span>
+
+    <br><br>
+    <label>Slug:</label>
+    <input type="text" th:field="*{slug}"><span th:errors="*{slug}"></span>
+    <br><br>
+
+    <label>Parent:</label>
+    <select th:field="*{parentSlug}">
+        <option value="">None (top level)</option>
+        <option th:each="parent : ${parents}"
+                th:value="${parent.slug}"
+                th:text="${parent.name}">
+        </option>
+    </select>
+    <br><br>
+
+    <label>Display Order:</label>
+    <input type="number" th:field="*{displayOrder}"><span th:errors="*{displayOrder}"></span><br><br>
+
+    <button type="submit">Save</button>
+</form>

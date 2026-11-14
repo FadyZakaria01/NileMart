@@ -20,14 +20,25 @@ public class InMemoryProductRepository implements ProductRepository {
                 .name("Desk Lamp")
                 .price(BigDecimal.valueOf(500))
                 .inStock(10)
-                .category("furniture")
+                .category("lighting")
+                .brandSlug(null)
                 .build());
         myProducts.add(Product.builder()
                 .sku("P003")
                 .name("ASUS TUF")
                 .price(BigDecimal.valueOf(24000))
                 .inStock(4)
-                .category("Laptop")
+                .category("laptops")
+                .brandSlug("asus")
+                .build());
+
+        myProducts.add(Product.builder()
+                .sku("PH-A55-128")
+                .name("Samsung Galaxy A55 128GB")
+                .price(new BigDecimal("18500.00"))
+                .inStock(7)
+                .category("mobile-phones")
+                .brandSlug("samsung")
                 .build());
     }
 

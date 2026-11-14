@@ -6,20 +6,43 @@
 </head>
 <body>
 
-<form th:action="@{/products}" th:object ="${product}" method="post">
-    <label>SKU      <input  th:field ="*{sku}"></label>
-    <span th:if="${#fields.hasErrors('sku')}" th:errors ="*{sku}"></span>
-    <label>Name     <input  th:field ="*{name}"></label>
-    <span th:if="${#fields.hasErrors('name')}" th:errors ="*{name}"></span>
-    <label>Category <input  th:field ="*{category}"></label>
-    <span th:if="${#fields.hasErrors('category')}" th:errors ="*{category}"></span>
-    <label>Price    <input  th:field ="*{price}"></label>
-    <span th:if="${#fields.hasErrors('price')}" th:errors ="*{price}"></span>
-    <label>Stock    <input  th:field ="*{inStock}"></label>
-    <span th:if="${#fields.hasErrors('inStock')}" th:errors ="*{inStock}"></span>
+<form th:action="@{/products}" th:object="${product}" method="post">
+    <label>SKU <input th:field="*{sku}"></label>
+    <span th:if="${#fields.hasErrors('sku')}" th:errors="*{sku}"></span>
+    <label>Name <input th:field="*{name}"></label>
+    <span th:if="${#fields.hasErrors('name')}" th:errors="*{name}"></span>
+    <label>Category</label>
+    <select th:field="*{category}">
+        <option value="">Choose Category</option>
+
+        <option th:each="category : ${categories}"
+                th:value="${category.slug}"
+                th:text="${category.name}">
+        </option>
+    </select>
+
+    <p th:if="${#fields.hasErrors('category')}"
+       th:errors="*{category}"></p>
+    <span th:if="${#fields.hasErrors('category')}" th:errors="*{category}"></span>
+    <label>Brand</label>
+    <select th:field="*{brandSlug}">
+        <option value="">No brand</option>
+
+        <option th:each="brand : ${brands}"
+                th:value="${brand.slug}"
+                th:text="${brand.name}">
+        </option>
+    </select>
+
+    <p th:if="${#fields.hasErrors('brandSlug')}"
+       th:errors="*{brandSlug}"></p>
+    <label>Price <input th:field="*{price}"></label>
+    <span th:if="${#fields.hasErrors('price')}" th:errors="*{price}"></span>
+    <label>Stock <input th:field="*{inStock}"></label>
+    <span th:if="${#fields.hasErrors('inStock')}" th:errors="*{inStock}"></span>
     <button type="submit">Save product</button>
 </form>
-<a  th:href="@{/products}">Back to products</a>
+<a th:href="@{/products}">Back to products</a>
 
 
 </body>
